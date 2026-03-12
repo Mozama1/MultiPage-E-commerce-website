@@ -1,0 +1,49 @@
+/* index.css */
+
+/* Import Tailwind CSS v4 */
+@import "tailwindcss";
+@import "tw-animate-css";
+/* Root variables - your existing styles */
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom marquee animation (left → right, infinite, seamless) */
+@theme {
+  --animate-marquee-ltr: marquee-ltr var(--duration, 35s) linear infinite;
+
+  @keyframes marquee-ltr {
+    from {
+      transform: translateX(0%);
+    }
+    to {
+      transform: translateX(100%);
+    }
+  }
+}
+
+/* Optional: Pause animation on hover/touch (better UX) */
+.animate-marquee-ltr:hover {
+  animation-play-state: paused;
+}
+
+/* Optional: Make scrollbar completely invisible if needed */
+/* @utility scrollbar-hide {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+@utility scrollbar-hide::-webkit-scrollbar {
+  display: none;
+} */

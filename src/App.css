@@ -1,0 +1,17 @@
+html {
+  scroll-behavior: smooth;
+}
+
+/* Optional: better experience on mobile/desktop */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* tailwind.css or globals.css */
+@layer base {
+  :target {
+    scroll-margin-top: 7rem;   /* or 8rem, 9rem... experiment */
+  }
+}
