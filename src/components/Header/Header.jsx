@@ -109,17 +109,17 @@ export default function Header({Products}) {
     animate-pulse
      animate-bounce
     animate-ping */}
-      <div className=" h-auto p-1 pb-2 flex md:hidden md:px-9 px-5 gap-3 items-center overflow-x-scroll  
-    [&::-webkit-scrollbar-thumb]:bg-green-200 [&::-webkit-scrollbar-thumb]:rounded-full
-    [&::-webkit-scrollbar-thumb]:border [&::-webkit-scrollbar-thumb]:border-green-500
-    [&::-webkit-scrollbar]:h-1 [&::-webkit-scrollbar]:lg:hidden
+      <div className=" h-auto -mt-1 sm:mt-0 p-1 pb-2 flex md:hidden md:px-9 px-3.5 sm:px-5 gap-1.5 sm:gap-3 items-center overflow-x-scroll  sm:justify-center 
+    [&::-webkit-scrollbar-thumb]:bg-blue-100 [&::-webkit-scrollbar-thumb]:rounded-full
+    [&::-webkit-scrollbar-thumb]:border [&::-webkit-scrollbar-thumb]:border-blue-500
+    [&::-webkit-scrollbar]:h-1 [&::-webkit-scrollbar]:lg:hidden [&::-webkit-scrollbar]
     "  >
         <Link to={'/'}>
-        <div className="cursor-pointer bg-gray-200 py-1 px-2 rounded text-black font-semibold whitespace-nowrap snap-start hover:border" >All Categories</div>
+        <div className="cursor-pointer bg-gray-200 py-1 px-2 rounded text-black whitespace-nowrap snap-start  sm:text-[15px]  text-sm font-bold  sm:font-semibold transition-all hover:bg-blue-600 hover:text-white" >All Categories</div>
         </Link>
         {[...new Set(Products.map(item => item.category))].map((catt,idx)=>(
           <Link key={idx} to={`/category/${catt.toLowerCase()}`}>       
-           <div className={`hover:bg-green-200 hover:text-green-600 hover:border-green-600 hover:border snap-start py-1 px-2 rounded text-blue-600 font-semibold cursor-pointer ${location.pathname === `/category/${catt.toLowerCase()}` ? 'bg-green-200 text-green-600 border-green-600 border' : 'text-blue-600  bg-blue-100'}`}>{catt}</div>
+           <div className={`transition-all hover:bg-blue-600 hover:text-white snap-start py-1.5 px-2 rounded text-blue-600 sm:text-[15px]  text-sm font-bold  sm:font-semibold cursor-pointer  ${location.pathname === `/category/${catt.toLowerCase()}` ? 'transition-all bg-blue-600 text-white' : 'text-blue-600  bg-blue-100'}`}>{catt}</div>
        </Link>
         ))}       
       </div>

@@ -1,9 +1,25 @@
 import {  EllipsisVertical, Lock, MessageCircle, TruckElectric } from 'lucide-react'
 import React from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import { useCart } from '../../context/CartContext'
 
 const CartProducts = ({Products}) => {
-    Products = Products.slice(0,3)
+  const navigate= useNavigate()
+  
+  const {removeFromCart} = useCart()
+  const {clearCart} = useCart()
+  function handleHome(){
+    navigate('/')
+  }
+    if(Products.length===0){
+      return(
+        <div className='w-full flex  items-center justify-center flex-col gap-2'>
+          <h1 className='text-red-500 font-medium pt-30'>Ooopsss! Your cart is empty</h1>
+          <h2>Add some products </h2>
+          <h3 className='mb-10 text-white bg-blue-500 p-2 rounded cursor-pointer hover:scale-95' onClick={handleHome}>Go to Store</h3>
+        </div>
+      )
+    }
   return (
    <div className="space-y-2 w-full">
 
@@ -27,7 +43,7 @@ const CartProducts = ({Products}) => {
                     <p className='text-[11px]'>Medium size , Yellow color</p>
                     <p className='text-[11px]'></p>
                     <div className="md:flex items-center  gap-2 mt-1 hidden ">
-                        <button className="flex items-center justify-center px-2 bg-white text-red-600 border border-red-600 hover:text-white hover:cursor-pointer hover:bg-red-600 hover:border-white hover:scale-95 text-sm rounded transition-all duration-300">Remove</button>
+                        <button className="flex items-center justify-center px-2 bg-white text-red-600 border border-red-600 hover:text-white hover:cursor-pointer hover:bg-red-600 hover:border-white hover:scale-95 text-sm rounded transition-all duration-300" onClick={()=>removeFromCart(prds.id)}>Remove</button>
                          <button className="flex items-center justify-center  px-2 bg-white text-green-600 border border-green-600 hover:text-white hover:cursor-pointer hover:bg-green-600 hover:border-white hover:scale-95 text-sm rounded transition-all duration-300">Save for later</button>                  
                     </div>  
                      <div className="flex justify-between items-center md:hidden ">
@@ -55,7 +71,7 @@ const CartProducts = ({Products}) => {
            <Link to='/'>
             <button className="flex items-center justify-center py-2 px-3 bg-white text-blue-600 border border-blue-600 hover:text-white hover:cursor-pointer hover:bg-blue-600 hover:border-white hover:scale-95 text-sm rounded transition-all duration-300">Back</button>
            </Link>
-            <button className="flex items-center justify-center py-2 px-3 bg-blue-600 text-white border border-white hover:text-blue hover:cursor-pointer hover:bg-white hover:border-blue-600 hover:scale-95 text-sm rounded transition-all duration-300 hover:text-blue-600">Remove all</button>
+            <button className="flex items-center justify-center py-2 px-3 bg-blue-600 text-white border border-white hover:text-blue hover:cursor-pointer hover:bg-white hover:border-blue-600 hover:scale-95 text-sm rounded transition-all duration-300 hover:text-blue-600" onClick={clearCart}>Remove all</button>
         </div>  
 </div>
 

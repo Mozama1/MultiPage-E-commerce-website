@@ -41,10 +41,11 @@ import { Link } from 'react-router-dom';
 const ProductDetailsPage = ({Products}) => {
   
   return (
-    <div className='md:px-40 md:py-2 bg-gray-100 text-black  mt-28'>
-       <Link to="/"
-             className="mt-3 inline-block bg-gradient-to-tl from-yellow-200 to-blue-600 from-purple-300 text-white px-2 py-1  rounded-lg hover:from-purple-500 mb-2 text-sm cursor-pointer hover:scale-95 transition-all duration-500">
-            ← Back
+    <div className='md:px-40 md:py-2 bg-gray-100 text-black mt-36 md:mt-28'>
+       <Link to="/">
+       <div className="hidden mt-3  bg-gradient-to-tl from-yellow-200 to-blue-600 from-purple-300 text-white px-2 py-1  rounded-lg hover:from-purple-500 mb-2 text-sm cursor-pointer hover:scale-95 transition-all duration-500 md:inline-block ">
+        ← Back</div>
+           
           </Link>
         <MainProductSection Products={Products}/>
         <div className="flex mt-2 gap-2 w-full">

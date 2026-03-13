@@ -6,10 +6,13 @@ import SavedProducts from '../components/CartPageComponents/SavedProducts'
 import YouMayLikeSection from '../components/ProductDetailsPageComp/YouMayLikeSection'
 import Discount from '../components/ProductDetailsPageComp/Discount'
 import { Link } from 'react-router-dom'
+import { useCart } from '../context/CartContext'
 
 const CartPage = ({Products}) => {
+    const { cartItems } = useCart();
+    
   return (
-    <div className=' bg-gray-200 text-black '>
+    <div className=' bg-gray-200 text-black lg:pb-10 md:pb-5 pb-0'>
        
         <div className="flex justify-between py-3 px-6 items-center bg-white">
             <div className="md:flex gap-1 items-center hidden">
@@ -24,8 +27,8 @@ const CartPage = ({Products}) => {
                 <Heart/>
                 <ShoppingCart />
             </div>
-            <Link to='/'>
-            <div className="flex text-sm font-medium -ml-2 hover:text-blue-500 hover:scale-90 cursor-pointer"> 
+            <Link to='/' className="flex md:hidden text-sm font-medium -ml-2 hover:text-blue-500 hover:scale-90 cursor-pointer">
+            <div > 
                 ← Shopping Cart
             </div>
             </Link>
@@ -33,8 +36,8 @@ const CartPage = ({Products}) => {
 
         <div className="flex flex-col lg:px-35 md:px-10 md:mt-5 ">         
              <div className="md:flex ">
-                <CartProducts Products={Products}/>
-                <PaymentSec/>
+                <CartProducts Products={cartItems}/>
+               {cartItems.length >0 && <PaymentSec/>}
              </div>
              <SavedProducts  Products={Products}/>
              <Discount/>

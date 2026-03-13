@@ -16,13 +16,13 @@ const ProductListPage = ({Products}) => {
   return (
     <div>
        {filteredProducts.length > 0 ? (
-    <div className='bg-gray-100 text-black flex lg:px-25 w-full md:gap-5 md:py-2  mt-28 '>
+    <div className='bg-gray-100 text-black flex lg:px-25 w-full md:gap-5 md:py-2  mt-36 md:mt-28 '>
       <div className=''>
             <Sidebar/>
         </div>
         
         <div className='flex flex-col md:p-5 p-2 pt-0 md:pt-5  mx-auto w-full'>
-           <Link to="/"className="w-20 mt-3 inline-block bg-gradient-to-tl from-yellow-200 to-blue-600 from-purple-300 text-white px-2 py-1  rounded-lg hover:from-purple-500 mb-2 text-sm cursor-pointer hover:scale-95 transition-all duration-500">
+           <Link to="/"className="hidden w-20 mt-3 md:inline-block bg-gradient-to-tl from-yellow-200 to-blue-600 from-purple-300 text-white px-2 py-1  rounded-lg hover:from-purple-500 mb-2 text-sm cursor-pointer hover:scale-95 transition-all duration-500">
             ← Back
           </Link>
              <TopBar list={list} setList={setList}/>

@@ -4,11 +4,11 @@ import { Link } from 'react-router-dom'
 const DealsSection = ({Products}) => {
     Products = Products.slice(0,5)
   return (
-    <div className='text-gray-800 h-70 bg-white shadow-lg mt-4 rounded  md:flex w-full h-auto '>
+    <div className='text-gray-800 h-70 bg-white shadow-lg mt-4 rounded  md:flex  h-auto md:w-full   '>
         <div className="md:w-[24%] border border-gray-200/70 p-3 lg:p-6 border-r-0 md:block flex justify-between ">
            <div>
-             <h1 className='lg:text-xl text-lg font-bold text-gray-600'>Deals and Offers</h1>
-            <h3 className='font-semibold text-gray-400 '>Hygine equipments</h3>
+             <h1 className='lg:text-xl text-md font-bold text-gray-600'>Deals and Offers</h1>
+            <h3 className='font-semibold text-gray-400 text-sm md:text-md '>Hygine equipments</h3>
            </div>
             <div className="flex gap-2 text-sm md:mt-5 flex-wrap">
                 <div className="bg-gray-600/80 text-white rounded flex items-center justify-center flex-col leading-4 px-2 py-1 ">
